@@ -1,4 +1,6 @@
-"""Smart Calculator CLI for UCS 745 Cloud and DevOps Lab Assignment."""
+﻿"""Smart Calculator CLI for UCS 745 Cloud and DevOps Lab Assignment."""
+
+from datetime import datetime
 
 
 def add(a: float, b: float) -> float:
@@ -17,15 +19,16 @@ def multiply(a: float, b: float) -> float:
 
 
 def divide(a: float, b: float) -> float:
-    """Return the quotient of a divided by b."""
+    """Return the quotient of a divided by b with strict validation."""
     if b == 0:
-        raise ValueError("Cannot divide by zero.")
+        raise ValueError("Audit Alert: Division by zero is not permitted.")
     return a / b
 
 
 def format_result(operation: str, a: float, b: float, result: float) -> str:
-    """Format a calculation result for CLI output."""
-    return f"{a} {operation} {b} = {result}"
+    """Format a calculation result with a timestamp prefix for audit logs."""
+    timestamp = datetime.now().strftime("%H:%M:%S")
+    return f"[{timestamp}] {a} {operation} {b} = {result}"
 
 
 def calculate(operation: str, a: float, b: float) -> float:
