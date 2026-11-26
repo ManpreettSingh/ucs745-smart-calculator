@@ -1,4 +1,4 @@
-"""Unit tests for Smart Calculator CLI."""
+﻿"""Unit tests for Smart Calculator CLI."""
 
 import unittest
 from calculator import add, subtract, multiply, divide, calculate, format_result
@@ -14,8 +14,8 @@ class TestCalculator(unittest.TestCase):
     def test_multiply(self):
         self.assertEqual(multiply(4, 3), 12)
 
-    def test_divide(self):
-        self.assertAlmostEqual(divide(10, 4), 2.5)
+    def test_divide_precision(self):
+        self.assertEqual(divide(22, 7, precision=2), 3.14)
 
     def test_divide_by_zero(self):
         with self.assertRaises(ValueError):
@@ -24,8 +24,8 @@ class TestCalculator(unittest.TestCase):
     def test_calculate_dispatch(self):
         self.assertEqual(calculate("+", 2, 3), 5)
 
-    def test_format_result(self):
-        self.assertEqual(format_result("+", 2, 3, 5), "2 + 3 = 5")
+    def test_format_result_precision(self):
+        self.assertEqual(format_result("+", 2, 3, 5), "[Result] 2 + 3 = 5.00")
 
 
 if __name__ == "__main__":
